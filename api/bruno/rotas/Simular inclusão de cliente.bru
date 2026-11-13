@@ -1,0 +1,51 @@
+meta {
+  name: Simular inclusão de cliente
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}/simular
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clienteId": "c63",
+    "dia": "{{rotaTer}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("conteúdo da resposta", function () {
+    expect(res.getBody()).to.have.property('veredito');
+  });
+}
+
+docs {
+  # POST /rotas/planos/{{planoId}}/simular
+
+  Compara a rota do dia sem (cenário A) e com o cliente (cenário B): distância, tempo, carga, custo, margem e resultado, com o veredito `melhora | neutro_inconclusivo | piora`. Não altera o plano.
+
+  **Corpo** (`*` = obrigatório)
+
+  | Campo | Descrição |
+  |---|---|
+  | `clienteId*` | Qualquer cliente com localização |
+  | `dia*` | Dia selecionado no plano |
+
+  **Respostas**
+
+  - `200` sucesso
+  - `400` Cliente sem localização, dia fora do plano ou cliente já neste dia.
+  - `404` Planejamento ou cliente não encontrado.
+}

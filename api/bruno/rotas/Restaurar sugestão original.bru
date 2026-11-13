@@ -1,0 +1,32 @@
+meta {
+  name: Restaurar sugestão original
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}/restaurar-original
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # POST /rotas/planos/{{planoId}}/restaurar-original
+
+  Volta às rotas da primeira sugestão (as alterações ficam no histórico).
+
+  **Respostas**
+
+  - `200` sucesso
+  - `404` Planejamento não encontrado.
+}

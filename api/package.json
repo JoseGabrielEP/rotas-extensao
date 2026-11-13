@@ -1,0 +1,48 @@
+{
+  "name": "@rotas-extensao/api",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "API de planejamento de rotas (NestJS, dados fictícios em memória)",
+  "scripts": {
+    "prebuild": "tsc -p ../core/tsconfig.build.json",
+    "build": "nest build",
+    "predev": "tsc -p ../core/tsconfig.build.json",
+    "dev": "nest start --watch",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "pretypecheck": "tsc -p ../core/tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "pretest": "tsc -p ../core/tsconfig.build.json",
+    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:unit": "cross-env NODE_OPTIONS=--experimental-vm-modules jest test/unit",
+    "test:e2e": "cross-env NODE_OPTIONS=--experimental-vm-modules jest test/e2e"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.2.0",
+    "@nestjs/core": "^12.2.0",
+    "@nestjs/platform-express": "^12.2.0",
+    "@rotas-extensao/core": "file:../core",
+    "date-fns": "^4.4.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.10",
+    "@nestjs/schematics": "^12.0.10",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.2",
+    "@types/supertest": "^7.2.1",
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "source-map-support": "^0.5.21",
+    "supertest": "^7.3.1",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=24.9"
+  }
+}

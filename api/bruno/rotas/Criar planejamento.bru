@@ -1,0 +1,60 @@
+meta {
+  name: Criar planejamento
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/rotas/planos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "dias": [
+      "{{rotaTer}}",
+      "{{rotaQua}}",
+      "{{rotaQui}}"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.getStatus() < 300) {
+    bru.setVar("planoId", res.getBody().id);
+  }
+}
+
+tests {
+  test("responde 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("conteúdo da resposta", function () {
+    expect(res.getBody().dias).to.have.length(3);
+  });
+}
+
+docs {
+  # POST /rotas/planos
+
+  Planeja a semana de uma vez: prevê a recompra, distribui os clientes entre os dias (cada cliente em um só dia) e ordena as paradas a partir da fábrica. Guarda a sugestão original para restaurar.
+
+  **Corpo** (`*` = obrigatório)
+
+  | Campo | Descrição |
+  |---|---|
+  | `dias*` | 1 a 7 dias da mesma semana (AAAA-MM-DD) |
+  | `nome` | Opcional (padrão: "Semana de dd/MM") |
+  | `estrategia` | Sobrescreve a da configuração |
+
+  **Respostas**
+
+  - `201` sucesso
+  - `400` Dias de semanas diferentes ou fábrica sem localização.
+}

@@ -1,0 +1,46 @@
+meta {
+  name: Mover ou fixar parada
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}/paradas/c63
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "dia": "{{rotaQua}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # PATCH /rotas/planos/{{planoId}}/paradas/c63
+
+  Com `dia`, transfere a parada (sai do dia atual antes de entrar no novo). Com `fixado`, trava ou destrava a parada para o replanejamento.
+
+  **Corpo** (`*` = obrigatório)
+
+  | Campo | Descrição |
+  |---|---|
+  | `dia` | Novo dia |
+  | `fixado` | true \| false |
+
+  **Respostas**
+
+  - `200` sucesso
+  - `400` Corpo inválido (mensagem do primeiro erro em `message`, lista em `details`).
+  - `404` Planejamento ou parada não encontrado.
+}

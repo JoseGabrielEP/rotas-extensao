@@ -1,0 +1,40 @@
+meta {
+  name: Salvar planejamento
+  type: http
+  seq: 16
+}
+
+put {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "salvo",
+    "observacoes": "Confirmar interesse dos clientes até sexta."
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # PUT /rotas/planos/{{planoId}}
+
+  Atualiza nome, status (`rascunho | salvo`) e observações. Salvar não confirma pedidos nem entregas.
+
+  **Respostas**
+
+  - `200` sucesso
+  - `400` Corpo inválido (mensagem do primeiro erro em `message`, lista em `details`).
+  - `404` Planejamento não encontrado.
+}

@@ -1,0 +1,48 @@
+meta {
+  name: Replanejar
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}/replanejar
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "dias": [
+      "{{rotaTer}}",
+      "{{rotaQui}}"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # POST /rotas/planos/{{planoId}}/replanejar
+
+  Recalcula previsões e rotas mantendo paradas fixadas e exclusões manuais. Aceita outra seleção de dias (paradas fixadas em dias removidos vão para os não atribuídos).
+
+  **Corpo** (`*` = obrigatório)
+
+  | Campo | Descrição |
+  |---|---|
+  | `dias` | Opcional: nova seleção (mesma semana) |
+
+  **Respostas**
+
+  - `200` sucesso
+  - `400` Corpo inválido (mensagem do primeiro erro em `message`, lista em `details`).
+  - `404` Planejamento não encontrado.
+}

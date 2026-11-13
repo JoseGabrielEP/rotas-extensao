@@ -1,0 +1,23 @@
+script:pre-request {
+  // Terça a quinta da próxima semana (exemplos de planejamento de rotas).
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  const seg = new Date(d);
+  seg.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
+  const dia = (n) => { const x = new Date(seg); x.setDate(seg.getDate() + n); return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}`; };
+  bru.setVar("rotaTer", dia(1));
+  bru.setVar("rotaQua", dia(2));
+  bru.setVar("rotaQui", dia(3));
+}
+
+docs {
+  # API de rotas
+
+  Coleção com uma requisição por rota do planejamento. Rode a coleção inteira contra uma API recém-iniciada (dados fictícios em memória, sem autenticação):
+
+  ```
+  npm run dev -w api   # na raiz do repositório
+  ```
+
+  Selecione o ambiente **local** (`baseUrl = http://localhost:3000/api`). A requisição "Criar planejamento" guarda o id em `planoId` e as demais o reutilizam; a última da pasta remove o plano.
+}

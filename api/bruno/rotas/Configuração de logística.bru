@@ -1,0 +1,35 @@
+meta {
+  name: Configuração de logística
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/logistica/config
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("conteúdo da resposta", function () {
+    expect(res.getBody()).to.have.property('servicoMapas');
+  });
+}
+
+docs {
+  # GET /logistica/config
+
+  Fábrica (origem das rotas), destino final, veículo, custos, estratégia e tolerância. `servicoMapas` indica `ors` (openrouteservice) ou `estimativa` (linha reta, sem serviço configurado).
+
+  **Respostas**
+
+  - `200` sucesso
+}

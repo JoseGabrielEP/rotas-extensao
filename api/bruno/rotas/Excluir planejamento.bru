@@ -1,0 +1,32 @@
+meta {
+  name: Excluir planejamento
+  type: http
+  seq: 17
+}
+
+delete {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
+
+tests {
+  test("responde 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}
+
+docs {
+  # DELETE /rotas/planos/{{planoId}}
+
+  Exclui o planejamento.
+
+  **Respostas**
+
+  - `204` sucesso
+  - `404` Planejamento não encontrado.
+}

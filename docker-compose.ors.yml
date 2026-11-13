@@ -1,0 +1,28 @@
+# openrouteservice próprio (sem cota), para o planejamento de rotas.
+#   1. Baixe um recorte do OpenStreetMap para ors-docker/files/regiao.osm.pbf (Geofabrik).
+#   2. docker compose -f docker-compose.ors.yml up -d   (a 1ª subida monta o grafo: demora)
+#   3. ORS_BASE_URL=http://localhost:8082/ors em api/.env
+# Opções: https://github.com/GIScience/openrouteservice/blob/main/ors-config.env
+services:
+  ors:
+    image: openrouteservice/openrouteservice:v10.1.0
+    container_name: rotas-ors
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./ors-docker:/home/ors
+    environment:
+      REBUILD_GRAPHS: "false"
+      CONTAINER_LOG_LEVEL: INFO
+      # Memória da JVM: região Sul ~4 GB; Brasil inteiro 12 GB ou mais.
+      XMS: 1g
+      XMX: 4g
+      ors.engine.profile_default.build.source_file: /home/ors/files/regiao.osm.pbf
+      # Carro e caminhão não usam relevo; ligado, baixaria os dados de elevação da região inteira.
+      ors.engine.profile_default.build.elevation: "false"
+      # Padrões do ORS próprio são menores que os da API hospedada: trajeto de até 100 km e matriz de 2.500 pares.
+      ors.engine.profile_default.service.maximum_distance: "2000000"
+      ors.endpoints.matrix.maximum_routes: "3500"
+      # driving-car (padrão do ORS_PERFIL). Para caminhão, habilite driving-hgv e use ORS_PERFIL=driving-hgv.
+      ors.engine.profiles.driving-car.enabled: "true"
+      ors.engine.profiles.driving-hgv.enabled: "false"

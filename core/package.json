@@ -1,0 +1,25 @@
+{
+  "name": "@rotas-extensao/core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Regras puras de previsão de recompra, otimização de rotas e impacto de inclusão",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "jest"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.2",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,42 @@
+meta {
+  name: Incluir em outro dia sem mover retorna 409
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}/paradas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clienteId": "c63",
+    "dia": "{{rotaQua}}"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+tests {
+  test("responde 409", function () {
+    expect(res.getStatus()).to.equal(409);
+  });
+
+  test("conteúdo da resposta", function () {
+    expect(res.getBody().details.diaAtual).to.be.a('string');
+  });
+}
+
+docs {
+  # POST /rotas/planos/{{planoId}}/paradas
+
+  Exclusividade semanal: um cliente só pode estar em um dia do planejamento.
+
+  **Respostas**
+
+  - `409` sucesso
+}

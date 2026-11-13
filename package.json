@@ -1,0 +1,23 @@
+{
+  "name": "rotas-extensao",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Planejamento de rotas de entrega com previsão de recompra (projeto de extensão universitária)",
+  "workspaces": ["core", "api"],
+  "scripts": {
+    "test": "npm test -w core && npm test -w api",
+    "typecheck": "npm run typecheck -w core && npm run typecheck -w api",
+    "setup": "npm install && npm install --prefix web",
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev --prefix web",
+    "seed": "ts-node scripts/seed.ts",
+    "rotas:simular": "tsc -p core/tsconfig.build.json && ts-node scripts/simular-rotas.ts"
+  },
+  "engines": { "node": ">=24.9" },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "ts-node": "^10.9.2",
+    "typescript": "~6.0.3"
+  }
+}

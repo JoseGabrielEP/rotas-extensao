@@ -1,0 +1,35 @@
+meta {
+  name: Consumo do serviço de mapas
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/logistica/uso
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("conteúdo da resposta", function () {
+    expect(res.getBody()).to.be.an('array');
+  });
+}
+
+docs {
+  # GET /logistica/uso
+
+  Chamadas por dia ao serviço de mapas (matrizes, elementos, trajetos, buscas e falhas) nos últimos 31 dias, para acompanhar a cota gratuita.
+
+  **Respostas**
+
+  - `200` sucesso
+}

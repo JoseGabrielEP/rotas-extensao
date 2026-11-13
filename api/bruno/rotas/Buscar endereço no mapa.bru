@@ -1,0 +1,45 @@
+meta {
+  name: Buscar endereço no mapa
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/logistica/geocodificar
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "texto": "Rua do Acampamento, 100, Santa Maria - RS"
+  }
+}
+
+assert {
+  res.status: eq 503
+}
+
+tests {
+  test("responde 503", function () {
+    expect(res.getStatus()).to.equal(503);
+  });
+}
+
+docs {
+  # POST /logistica/geocodificar
+
+  Sugestões de coordenadas para um endereço (openrouteservice hospedado). **Na demo, sem ORS_API_KEY, responde 503**; com a chave, 200 com `[{ lat, lng, rotulo, confianca }]`. A sugestão nunca é gravada sozinha: o usuário confirma o pino.
+
+  **Corpo** (`*` = obrigatório)
+
+  | Campo | Descrição |
+  |---|---|
+  | `texto*` | Endereço livre |
+
+  **Respostas**
+
+  - `503` sucesso
+  - `400` Corpo inválido (mensagem do primeiro erro em `message`, lista em `details`).
+  - `503` Serviço de mapas indisponível ou sem busca de endereço.
+}

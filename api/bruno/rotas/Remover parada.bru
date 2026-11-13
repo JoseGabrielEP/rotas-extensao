@@ -1,0 +1,32 @@
+meta {
+  name: Remover parada
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}/paradas/c63
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # DELETE /rotas/planos/{{planoId}}/paradas/c63
+
+  Remove a parada; o cliente vai para os não atribuídos (`removido_manual`) e não volta no replanejamento.
+
+  **Respostas**
+
+  - `200` sucesso
+  - `404` Planejamento ou parada não encontrado.
+}

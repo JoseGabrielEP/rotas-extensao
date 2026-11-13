@@ -1,0 +1,32 @@
+meta {
+  name: Obter planejamento
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # GET /rotas/planos/{{planoId}}
+
+  Planejamento completo: rotas por dia (paradas, métricas, trajeto), não atribuídos com motivo, candidatos, alertas, sugestão original e histórico de alterações.
+
+  **Respostas**
+
+  - `200` sucesso
+  - `404` Planejamento não encontrado.
+}

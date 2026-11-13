@@ -1,0 +1,35 @@
+meta {
+  name: Listar planejamentos
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/rotas/planos
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("conteúdo da resposta", function () {
+    expect(res.getBody()).to.be.an('array');
+  });
+}
+
+docs {
+  # GET /rotas/planos
+
+  Resumo dos planejamentos (semana, dias, totais e status), mais recentes primeiro.
+
+  **Respostas**
+
+  - `200` sucesso
+}

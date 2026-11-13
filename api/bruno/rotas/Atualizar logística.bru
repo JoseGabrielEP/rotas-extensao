@@ -1,0 +1,57 @@
+meta {
+  name: Atualizar logística
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/logistica/config
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "toleranciaDias": 4,
+    "custos": {
+      "porKm": 3.2
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("conteúdo da resposta", function () {
+    expect(res.getBody().toleranciaDias).to.equal(4);
+  });
+}
+
+docs {
+  # PUT /logistica/config
+
+  Atualização parcial: objetos aninhados (fabrica, veiculo, custos) são mesclados. Custos `null` desativam a análise econômica.
+
+  **Corpo** (`*` = obrigatório)
+
+  | Campo | Descrição |
+  |---|---|
+  | `fabrica` | { nome, endereco, lat, lng } |
+  | `destinoFinal` | fabrica \| ultimo_cliente |
+  | `veiculo` | { nome, capacidadeKg, duracaoMaxMin, horaSaida (HH:mm), tempoParadaMin } |
+  | `custos` | { porKm, porHora, fixoViagem } (R$, null = não informado) |
+  | `estrategia` | logistica \| equilibrada \| rentabilidade |
+  | `toleranciaDias, velocidadeMediaKmh, maxCandidatos` | Parâmetros do planejamento |
+
+  **Respostas**
+
+  - `200` sucesso
+  - `400` Corpo inválido (mensagem do primeiro erro em `message`, lista em `details`).
+  - `403` Papel sem permissão para a ação.
+}

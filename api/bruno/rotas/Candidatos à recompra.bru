@@ -1,0 +1,47 @@
+meta {
+  name: Candidatos à recompra
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/rotas/candidatos?dias={{rotaTer}},{{rotaQua}}
+  body: none
+  auth: none
+}
+
+params:query {
+  dias: {{rotaTer}},{{rotaQua}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("conteúdo da resposta", function () {
+    expect(res.getBody()).to.be.an('array');
+  });
+}
+
+docs {
+  # GET /rotas/candidatos
+
+  Previsão de recompra de cada cliente (estimativa, nunca confirmação de estoque) classificada para os dias: prioridade, confiança, data provável, janela, peso/receita/margem estimados, fatores e alertas.
+
+  **Query**
+
+  | Parâmetro | Descrição |
+  |---|---|
+  | `dias*` | AAAA-MM-DD separados por vírgula |
+  | `prioridade` | alta \| intermediaria \| baixa (repetível) |
+
+  **Respostas**
+
+  - `200` sucesso
+  - `400` Dias ausentes ou inválidos.
+}

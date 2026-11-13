@@ -1,0 +1,48 @@
+meta {
+  name: Incluir parada manual
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/rotas/planos/{{planoId}}/paradas
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "clienteId": "c63",
+    "dia": "{{rotaTer}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("responde 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  # POST /rotas/planos/{{planoId}}/paradas
+
+  Inclui o cliente no dia (parada manual e fixada: o replanejamento não a move). Não confirma pedido nem entrega.
+
+  **Corpo** (`*` = obrigatório)
+
+  | Campo | Descrição |
+  |---|---|
+  | `clienteId*, dia*` | Cliente e dia |
+  | `mover` | true para transferir de outro dia |
+
+  **Respostas**
+
+  - `200` sucesso
+  - `400` Corpo inválido (mensagem do primeiro erro em `message`, lista em `details`).
+  - `404` Planejamento ou cliente não encontrado.
+  - `409` Cliente já planejado em outro dia (`details.diaAtual`): reenvie com `mover: true`.
+}
