@@ -6,12 +6,12 @@ import { addDays, startOfDay, subMonths } from 'date-fns';
 import { LOGISTICA_PADRAO, type DadosComerciais } from './planejamento';
 import type { Cliente, ConfigLogistica, Pedido, Produto } from './types';
 
-export const EMPRESA_DEMO = { id: 'demo', nome: 'Distribuidora Exemplo' } as const;
+export const EMPRESA_DEMO = { id: 'demo', nome: 'Fábrica de Rações Exemplo' } as const;
 export const USUARIO_DEMO = 'usuario-demo';
 
 export const LOGISTICA_DEMO: ConfigLogistica = {
   ...LOGISTICA_PADRAO,
-  fabrica: { nome: 'Centro de distribuição (exemplo)', endereco: 'Santa Maria - RS', lat: -29.6842, lng: -53.8069 },
+  fabrica: { nome: 'Fábrica de rações (exemplo)', endereco: 'Santa Maria - RS', lat: -29.6842, lng: -53.8069 },
   destinoFinal: 'fabrica',
   veiculo: { nome: 'Caminhão toco', capacidadeKg: 6000, duracaoMaxMin: 720, horaSaida: '06:30', tempoParadaMin: 25 },
   custos: { porKm: 3.2, porHora: 45, fixoViagem: null },
@@ -42,18 +42,18 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 const round5 = (n: number) => Math.round(n * 1e5) / 1e5;
 
 const PRODUTOS: [string, string, string, number, number][] = [
-  ['p1', 'Arroz tipo 1, fardo 6×5 kg', 'Fd', 172.0, 30],
-  ['p2', 'Feijão carioca, fardo 10×1 kg', 'Fd', 84.9, 10],
-  ['p3', 'Açúcar refinado, fardo 10×1 kg', 'Fd', 49.9, 10],
-  ['p4', 'Café torrado 500 g, caixa com 10', 'Cx', 189.0, 5],
-  ['p5', 'Óleo de soja 900 ml, caixa com 20', 'Cx', 157.8, 18],
-  ['p6', 'Macarrão espaguete 500 g, fardo com 20', 'Fd', 85.8, 10],
-  ['p7', 'Farinha de trigo, fardo 10×1 kg', 'Fd', 54.9, 10],
-  ['p8', 'Refrigerante 2 L, fardo com 6', 'Fd', 53.94, 12.5],
-  ['p9', 'Água mineral 500 ml, fardo com 12', 'Fd', 17.88, 6.2],
-  ['p10', 'Detergente 500 ml, caixa com 24', 'Cx', 57.36, 12.5],
-  ['p11', 'Sabão em pó 1,6 kg, caixa com 10', 'Cx', 219.0, 16.5],
-  ['p12', 'Papel higiênico 12 rolos, fardo com 4', 'Fd', 79.6, 4.8],
+  ['p1', 'Ração bovinos de corte, terminação 16% PB, saco 40 kg', 'Sc', 96.0, 40],
+  ['p2', 'Ração vacas em lactação 22% PB, saco 40 kg', 'Sc', 118.0, 40],
+  ['p3', 'Ração bezerros inicial 20% PB, saco 30 kg', 'Sc', 109.0, 30],
+  ['p4', 'Ração novilhas em recria 18% PB, saco 40 kg', 'Sc', 99.0, 40],
+  ['p5', 'Concentrado proteico 40% PB, saco 30 kg', 'Sc', 142.0, 30],
+  ['p6', 'Núcleo para confinamento, saco 25 kg', 'Sc', 168.0, 25],
+  ['p7', 'Sal mineral bovinos de corte, saco 25 kg', 'Sc', 92.0, 25],
+  ['p8', 'Suplemento proteinado para a seca, saco 30 kg', 'Sc', 104.0, 30],
+  ['p9', 'Sal mineral gado leiteiro, saco 25 kg', 'Sc', 112.0, 25],
+  ['p10', 'Milho moído, saco 40 kg', 'Sc', 74.0, 40],
+  ['p11', 'Farelo de soja, saco 40 kg', 'Sc', 131.0, 40],
+  ['p12', 'Bloco mineral para cocho, 20 kg', 'Un', 58.0, 20],
 ];
 
 /** [cidade, UF, lat, lng, quantidade de clientes] */
@@ -76,11 +76,11 @@ const CIDADES: [string, string, number, number, number][] = [
   ['São Paulo', 'SP', -23.5505, -46.6333, 1],
 ];
 
-const PREFIXOS = ['Supermercado', 'Mercado', 'Mini Mercado', 'Empório', 'Atacado', 'Armazém', 'Conveniência', 'Padaria', 'Mercearia', 'Casa'];
+const PREFIXOS = ['Fazenda', 'Estância', 'Agropecuária', 'Cabanha', 'Granja', 'Sítio', 'Agroveterinária', 'Tambo', 'Casa Agrícola', 'Confinamento'];
 const NOMES = [
-  'São Jorge', 'Do Bairro', 'Família', 'Estrela', 'Central', 'Nova Era', 'Pampa', 'Vitória', 'Boa Vista', 'Primavera',
-  'Dois Irmãos', 'Real', 'Ideal', 'Gaúcho', 'Serrano', 'Litoral', 'Avenida', 'Progresso', 'União', 'Esperança',
-  'Santa Rita', 'Ouro Verde', 'Jardim', 'Popular',
+  'São Jorge', 'Coxilha', 'Santa Fé', 'Estrela', 'Querência', 'Nova Era', 'Pampa', 'Vitória', 'Boa Vista', 'Primavera',
+  'Dois Irmãos', 'Capão Alto', 'Ideal', 'Sanga Funda', 'Serrana', 'Cerro Verde', 'Três Marias', 'Progresso', 'União', 'Esperança',
+  'Santa Rita', 'Ouro Verde', 'Rincão', 'Campo Nativo',
 ];
 
 type Perfil = 'ativo' | 'recente' | 'antigo' | 'prospect';
@@ -114,7 +114,7 @@ export function gerarDadosDemo(hoje: Date = new Date()): DadosDemo {
       const semPino = i % 8 === 7;
       clientes.push({
         id: `c${i + 1}`,
-        razaoSocial: `${nomeFantasia} Comércio Ltda`,
+        razaoSocial: `${nomeFantasia} Agropecuária Ltda`,
         nomeFantasia,
         endereco: { cidade, uf },
         localizacao: semPino
